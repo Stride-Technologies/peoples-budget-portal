@@ -117,8 +117,10 @@ export function SessionView({ apiUrl, session, segments, summaries, initialLang,
     (numbers ?? []).map((n) => <GoalDot key={n} n={n} name={goalNames[String(n)]} />);
 
   return (
-    <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
-      <div className="min-w-0">
+    // Wide screens: the video, the line being said and the transcript stay in view (the transcript scrolls inside
+    // the column) while the summary scrolls with the page. top-20 clears the sticky nav.
+    <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:items-start">
+      <div className="min-w-0 lg:sticky lg:top-20 lg:flex lg:h-[calc(100dvh-6rem)] lg:flex-col">
         <Player
           ref={player}
           apiUrl={apiUrl}
@@ -127,7 +129,7 @@ export function SessionView({ apiUrl, session, segments, summaries, initialLang,
           labels={{ play: t('hearings.session.play'), unavailable: t('hearings.session.noVideo') }}
         />
 
-        <p ref={now} className={cn(CARD, 'mt-4 min-h-[5.5rem] text-lg leading-8')}>
+        <p ref={now} className={cn(CARD, 'mt-4 min-h-[5.5rem] text-lg leading-8 lg:max-h-[9.5em] lg:shrink-0 lg:overflow-y-auto')}>
           {!said ? (
             <em className="text-base text-ink-muted">{t('hearings.session.idle')}</em>
           ) : (
@@ -168,7 +170,7 @@ export function SessionView({ apiUrl, session, segments, summaries, initialLang,
           )}
         </div>
 
-        <div ref={list} role="list" aria-label={t('hearings.session.transcript')} className="mt-4 max-h-[70vh] overflow-y-auto rounded-xl border border-rule bg-paper-raised">
+        <div ref={list} role="list" aria-label={t('hearings.session.transcript')} className="mt-4 max-h-[70vh] overflow-y-auto rounded-xl border border-rule bg-paper-raised lg:max-h-none lg:min-h-0 lg:flex-1">
           {rows.length === 0 && <p className="p-6 text-sm text-ink-muted">{t('hearings.session.noMatch')}</p>}
           {rows.map(({ g, i }) => (
             <div
