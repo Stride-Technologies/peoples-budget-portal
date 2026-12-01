@@ -81,6 +81,13 @@ export function SessionView({ apiUrl, session, segments, summaries, initialLang,
         if (said) last = j;
       });
       words?.[last]?.setAttribute('data-cur', '');
+      // The box has a height cap on wide screens and a line can run past it: keep the word being said in the middle.
+      const box = now.current;
+      const word = words?.[last];
+      if (box) {
+        const top = word ? word.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop : 0;
+        box.scrollTop = word ? top - (box.clientHeight - word.offsetHeight) / 2 : 0;
+      }
     }, 150);
     return () => clearInterval(id);
   }, [segments]);
