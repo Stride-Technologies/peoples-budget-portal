@@ -66,7 +66,7 @@ See [`../api/docs/aip-reference.md`](../api/docs/aip-reference.md) §2 for the f
 ## Known issues / debt
 
 - **Thin test coverage**: `src/**/*.test.ts` covers a couple of pure `lib/` helpers, and the Playwright suite covers some flows. The add-project/activity form and all AIP workflow endpoints are wired but unexercised against a live cycle.
-- **`src/lib/api-client.ts`**: previously held mock implementations; now an empty stub. Do not add mocks here — wire real endpoints via `src/lib/api.ts` + a `_actions.ts` file instead.
+- **`src/lib/api-client.ts`**: an empty stub. Do not add mocks here — wire real endpoints via `src/lib/api.ts` + a `_actions.ts` file instead.
 - **Real API pattern**: server-side calls go through `src/lib/api.ts` (typed `fetch` wrappers); client components reach them via `'use server'` action files (`_actions.ts`) that read the session token from the httpOnly cookie. See `src/app/programs/new/_actions.ts`, `src/app/programs/[id]/add-project/_actions.ts`, and `src/app/control-panel/*/_actions.ts`.
 
 ## When you ship a client feature
