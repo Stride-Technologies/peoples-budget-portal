@@ -1,3 +1,2 @@
 pnpm audit
-pnpm --filter api test
-pnpm --filter client test
+scripts/check.sh
