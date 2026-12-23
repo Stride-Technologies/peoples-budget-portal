@@ -65,7 +65,8 @@ pnpm docs:pdf                             # Render docs/ to docs/dist/*.pdf
 - **TypeScript:** strict; `.js` extension on local imports (NestJS ESM); `import type` for type-only imports.
 - **Money:** Prisma `Decimal(18, 2)`. **Never coerce to `Number`** — use Decimal methods (`.plus`, `.minus`, `.mul`, `.div`). Decimals travel as strings; clients use a decimal library.
 - **Prisma client import:** `import { … } from '<rel>/generated/prisma/index'` — the subpath, never the bare directory or `@prisma/client`.
-- **Hooks:** pre-commit runs lint + `tsc` for both workspaces and regenerates `api-routes.md`; pre-push runs `pnpm audit` and both test suites.
+- **Hooks:** pre-commit runs lint + `tsc` for both workspaces and regenerates `api-routes.md`; pre-push runs `pnpm audit` and `scripts/check.sh`.
+- **Before calling work done:** run `scripts/check.sh --fast` (lint without `--fix`, then `tsc`, for both workspaces). `scripts/check.sh` adds both test suites.
 - **Prose:** diagram-heavy and concise. Public-facing text (privacy policy, help) in plain language — no jargon, nothing intimidating.
 - **Copy names no place and no kind of LGU.** Use the slots (`{placeName}`, `{lgu}`, `{lguAdj}`,
   `{council}`, `{Mayor}`, `{Goals}`) in messages, `<LguWord>` and `<BrandText>` in components,
