@@ -20,11 +20,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm audit
-      - run: pnpm lint
-      - run: pnpm --filter api exec tsc --noEmit
-      - run: pnpm --filter client exec tsc --noEmit
-      - run: pnpm --filter api test
-      - run: pnpm --filter client test
+      - run: scripts/check.sh  # lint, types and both test suites
       - run: python3 -m unittest discover -s services/hearings  # standard library only
       - run: pnpm --filter api db:check:sample-city
       - run: pnpm build:api

@@ -66,7 +66,8 @@ pnpm docs:pdf                             # Render docs/ to docs/dist/*.pdf
 - **Money:** Prisma `Decimal(18, 2)`. **Never coerce to `Number`** — use Decimal methods (`.plus`, `.minus`, `.mul`, `.div`). Decimals travel as strings; clients use a decimal library.
 - **Prisma client import:** `import { … } from '<rel>/generated/prisma/index'` — the subpath, never the bare directory or `@prisma/client`.
 - **Hooks:** pre-commit runs lint + `tsc` for both workspaces and regenerates `api-routes.md`; pre-push runs `pnpm audit` and `scripts/check.sh`.
-- **Before calling work done:** run `scripts/check.sh --fast` (lint without `--fix`, then `tsc`, for both workspaces). `scripts/check.sh` adds both test suites.
+- **Before calling work done:** run `scripts/check.sh --fast` (lint without `--fix`, then `tsc`, for both workspaces). `scripts/check.sh` adds both test suites. It installs dependencies itself on a fresh clone, and CI runs the same script.
+- **Claude Code cloud sessions:** `.claude/settings.json` carries the deny rules and a Stop hook (`.claude/hooks/on-stop.sh`) that runs `scripts/check.sh --fast` before a cloud session may finish. The hook does nothing in local sessions. Claude cannot edit those files or `scripts/check.sh`; change them by hand.
 - **Prose:** diagram-heavy and concise. Public-facing text (privacy policy, help) in plain language — no jargon, nothing intimidating.
 - **Copy names no place and no kind of LGU.** Use the slots (`{placeName}`, `{lgu}`, `{lguAdj}`,
   `{council}`, `{Mayor}`, `{Goals}`) in messages, `<LguWord>` and `<BrandText>` in components,
